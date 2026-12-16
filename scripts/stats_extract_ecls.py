@@ -1,6 +1,6 @@
 """Extract ECLS-K Grade8 fields and genuine full/replicate survey weights.
 
-Read-only input catalog. Output is PRIVATE case-level working data on D:.
+Read-only input catalog. Output is PRIVATE case-level working data.
 Do not include this output in any public revision/archive package.
 The provider raw catalog has explicit decimal marks; float parsing preserves
 those values, consistent with its supplied SPSS decimal formats.
@@ -10,9 +10,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-DEFAULT_RAW=Path(r'F:\AcademicData\BMC_Classroom_Revision\raw\eclsk\childk8p.dat')
-DEFAULT_SYNTAX=Path(r'F:\AcademicData\BMC_Classroom_Revision\raw\eclsk\ECLSK_Kto8_child_SPSS.sps')
-DEFAULT_OUT=Path(r'D:\MLWork\BMC_Classroom_Revision_Reproduction\datasets\ecls_grade8_survey_extract.csv')
+DEFAULT_RAW=Path('inputs/eclsk/childk8p.dat')
+DEFAULT_SYNTAX=Path('inputs/eclsk/ECLSK_Kto8_child_SPSS.sps')
+DEFAULT_OUT=Path('private/ecls_grade8.csv')
 SUPPORT=['C7CLSFR','C7CLSLIK','C7CLSFEL','C7CLSOTH','C7CLSCAR']
 OUTCOME=['C7LONLY','C7SAD','C7NOCNTR','C7USELES','C7NOGOOD']
 SDQ_ITEMS=['C7ANGRY','C7WRYTST','C7LONLY','C7SAD','C7WRYWEL','C7WRYFIN','C7WRYHNG','C7ASHAME']
@@ -23,7 +23,7 @@ FIELDS=list(dict.fromkeys(FIELDS))
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--child-file',type=Path,default=DEFAULT_RAW);p.add_argument('--syntax-file',type=Path,default=DEFAULT_SYNTAX);p.add_argument('--output',type=Path,default=DEFAULT_OUT)
     p.add_argument('--reference-extract',type=Path,help='Optional original private extract for matched numerical verification; never redistributed.')
-    p.add_argument('--audit-output',type=Path,default=Path(r'D:\MLWork\BMC_Classroom_Revision_Reproduction\results\stats_ecls_survey_extraction_audit.json'))
+    p.add_argument('--audit-output',type=Path,default=Path('reproduced_results/stats_ecls_survey_extraction_audit.json'))
     args=p.parse_args()
     if args.output.exists():raise FileExistsError('Use a new output version; existing derived extract is preserved.')
     rec=0;loc={}
@@ -59,7 +59,7 @@ def main():
     d['classmate_support_score']=d[SUPPORT].mean(axis=1).where(d[SUPPORT].notna().sum(axis=1)>=4)
     d['internalizing_score']=d[OUTCOME].mean(axis=1).where(d[OUTCOME].notna().sum(axis=1)>=4)
     args.output.parent.mkdir(parents=True,exist_ok=True);d.to_csv(args.output,index=False)
-    report={'rows':len(d),'distinct_CHILDID':d.CHILDID.nunique(),'syntax_sha256':hashlib.sha256(args.syntax_file.read_bytes()).hexdigest(),'syntax_source':str(args.syntax_file),'private_output':str(args.output),'variables_and_locators':loc,
+    report={'rows':len(d),'distinct_CHILDID':d.CHILDID.nunique(),'syntax_sha256':hashlib.sha256(args.syntax_file.read_bytes()).hexdigest(),'syntax_source':args.syntax_file.name,'variables_and_locators':loc,
         'genuine_sampling_weight':'C7PW0 current parent+child survey weight; C7CW0 child-only sensitivity','replicate_weights_per_family':90,
         'C7CW0_valid_positive_n':int((d.C7CW0>0).sum()),'C7PW0_valid_positive_n':int((d.C7PW0>0).sum()),
         'C7SDQINT_valid_n':int(d.C7SDQINT.notna().sum()),'official_SDQ_items':SDQ_ITEMS,'official_SDQ_score_rule':'Read provider composite directly; valid1–4; negative missing codes removed; no invented minimum-item rule','official_SDQ_complete8_n':int(d[SDQ_ITEMS].notna().all(axis=1).sum()),'official_SDQ_vs_complete8_mean_max_abs_difference':float((d.loc[d[SDQ_ITEMS].notna().all(axis=1),'C7SDQINT']-d.loc[d[SDQ_ITEMS].notna().all(axis=1),SDQ_ITEMS].mean(axis=1)).abs().max()),

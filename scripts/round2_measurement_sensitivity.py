@@ -1,5 +1,4 @@
-"""Fixed-design, reviewer-driven measurement/ordinal-adjustment sensitivities.
-All choices were selected before their new results. Main results are preserved.
+"""Fixed sample measurement/ordinal-adjustment sensitivities.
 No source data are modified. Outputs contain aggregate coefficients only.
 """
 from pathlib import Path
@@ -10,12 +9,10 @@ import stats_reanalysis as a
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--project-root',type=Path,default=a.OLD)
     p.add_argument('--output-dir',type=Path,default=a.OUT)
-    p.add_argument('--source-config',type=Path)
-    args=p.parse_args();a.OLD=args.project_root.resolve();a.OUT=args.output_dir.resolve()
-    a.SOURCES={'ceps':a.OLD/'data_audit/ceps/CEPS_baseline_pooled.dta','ecls':a.OLD/'data_audit/eclsk/eclsk_grade8_extract.csv','timss_root':a.OLD.parent/'data/processed/timss2019','iccs_root':a.OLD.parent/'data/raw/iccs2022/extracted/ICCS2022_IDB_SPSS/Data'}
-    if args.source_config:a.SOURCES.update({k:Path(v).resolve() for k,v in json.loads(args.source_config.read_text('utf-8')).items()})
+    p.add_argument('--source-config',type=Path,required=True)
+    args=p.parse_args();a.OUT=args.output_dir.resolve()
+    if args.source_config:a.SOURCES.update({k:Path(v).resolve() for k,v in json.loads(args.source_config.read_text('utf-8-sig')).items()})
     d,f=a.load_ceps();ceps=[]
     pool=d.loc[d.class_score.notna()].copy()
     for item in ['classmategood','classgood']:
@@ -43,7 +40,7 @@ def main():
         for domain,ct in m['contextual_associations'].items():
             W,B=m.get('paired_terms',a.CEPS_PAIRS)[domain]
             assert abs(ct['estimate']-(m['terms'][B]['estimate']-m['terms'][W]['estimate']))<1e-10
-    result={'decision_date':'2026-10-07','status':'Exploratory fixed-design measurement sensitivities; not preregistered; choices made before inspecting these results','CEPS':{'fixed_primary_sample':a.summary(f),'models':ceps},'ECLS':{'official_primary_sample':a.summary(main),'common_outcome_sample':a.summary(common),'official_sample_without_mixed_score_n':int(len(main)-len(common)),'models':ecls,'block_decision':'Separate two-SDQ/three-NELS block regressions omitted: provider-complete scale plus same-sample original composite is the direct and bounded measurement comparison.'},'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+    result={'status':'Exploratory measurement sensitivities','CEPS':{'fixed_primary_sample':a.summary(f),'models':ceps},'ECLS':{'official_primary_sample':a.summary(main),'common_outcome_sample':a.summary(common),'official_sample_without_mixed_score_n':int(len(main)-len(common)),'models':ecls,'block_decision':'Separate two-SDQ/three-NELS block regressions omitted: provider-complete scale plus same-sample original composite is the direct and bounded measurement comparison.'},'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     a.OUT.mkdir(parents=True,exist_ok=True);(a.OUT/'round2_measurement_results.json').write_text(json.dumps(result,indent=2),'utf-8')
     rows=[]
     for source in ['CEPS','ECLS']:

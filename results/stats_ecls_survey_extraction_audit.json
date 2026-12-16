@@ -2,8 +2,7 @@
   "rows": 21409,
   "distinct_CHILDID": 21409,
   "syntax_sha256": "b1ff7b39a45bc829c250c637e1c095e1b13112988b33762af5861f0ca0c460e0",
-  "syntax_source": "provider_inputs/ECLSK_Kto8_child_SPSS.sps",
-  "private_output": "private_working_inputs/ecls_grade8_survey_extract.csv",
+  "syntax_source": "ECLSK_Kto8_child_SPSS.sps",
   "variables_and_locators": {
     "CHILDID": [
       1,
@@ -1051,7 +1050,7 @@
     "C7WRYHNG",
     "C7ASHAME"
   ],
-  "official_SDQ_score_rule": "Read provider composite directly; valid1–4; negative missing codes removed; no invented minimum-item rule",
+  "official_SDQ_score_rule": "Read provider composite directly; valid1\u20134; negative missing codes removed; no invented minimum-item rule",
   "official_SDQ_complete8_n": 8904,
   "official_SDQ_vs_complete8_mean_max_abs_difference": 0.004999999999999893,
   "W8SESL_valid_n": 8809,

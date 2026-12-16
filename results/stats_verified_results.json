@@ -1,6 +1,6 @@
 {
-  "analysis_date": "2026-10-07",
-  "revision_analysis_status": "exploratory reviewer driven correction; not a preregistered analysis",
+  "analysis_date": "2026-12-14",
+  "revision_analysis_status": "Exploratory analysis without preregistration",
   "units": "raw outcome points per raw predictor point; W and B use same predictor unit",
   "conditional_inference": "Observed reporter-pool means and complete-case selections are held fixed in replicate regression inference; no population class-mean or latent-measurement-error variance is propagated",
   "equation": "Y_ij = a + beta_W (X_ij - mean_j X) + beta_B mean_j X + controls + error; contextual coefficient = beta_B-beta_W",
@@ -44,13 +44,12 @@
         "1": "female"
       },
       "duplicate_rule": "Filter valid ID/school/class/grade rows before deduplication; assert no model-field conflict within eligible IDs.",
-      "education_valid_codes": "1–9 ordered categories, not years",
+      "education_valid_codes": "1\u20139 ordered categories, not years",
       "migrant_valid_codes": [
         1,
         2,
         3
-      ],
-      "historical_gender_error": "Original 1/2 filter excluded all male0 respondents; corrected before current analysis."
+      ]
     },
     "participant_description": {
       "gender_counts": {
@@ -95,19 +94,19 @@
         "categorical": [
           "gender0male1female",
           "grade9:0grade7/1grade9",
-          "migrant_status1–3"
+          "migrant_status1\u20133"
         ],
         "linear": [
-          "health1poor–5good",
-          "expectstress_p1none–5high",
-          "income5:1poor–5rich",
-          "medu1–9 education categories",
-          "fedu1–9 education categories"
+          "health1poor\u20135good",
+          "expectstress_p1none\u20135high",
+          "income5:1poor\u20135rich",
+          "medu1\u20139 education categories",
+          "fedu1\u20139 education categories"
         ]
       }
     },
-    "outcome": "mean of five negative affect items, 1–5; larger=more negative affect",
-    "predictor": "mean classmategood/classgood 1–4; larger=more favorable class rating; secondary friendly school-belonging 1–4",
+    "outcome": "mean of five negative affect items, 1\u20135; larger=more negative affect",
+    "predictor": "mean classmategood/classgood 1\u20134; larger=more favorable class rating; secondary friendly school-belonging 1\u20134",
     "outcome_sd_reference": 0.8218264421168245,
     "class_size_cutpoints": {
       "q25": 39.0,
@@ -1138,97 +1137,7 @@
           "max": 3.695244299946582
         }
       }
-    ],
-    "old_numerical_provenance": {
-      "historical_sample": {
-        "n": 8827,
-        "classes": 438,
-        "schools": 112,
-        "schools_multiple_classes": 111
-      },
-      "historical_gender_error": "Gender 0=male/1=female; erroneous 1/2 validity rule excluded all males. Old model reproduced only to trace withdrawn submitted numbers.",
-      "old_additive_joint_formula": "z_distress_score ~ z_class_score + z_class_loo + z_school_score + z_class_school_loo + C(school_key) + C(gender) + C(grade9) + z_health + z_expectstress_p + z_income5 + z_medu + z_fedu + C(migrant_status)",
-      "model_specific_coefficients": {
-        "z_class_score": -0.13592111389716235,
-        "z_class_loo": -0.010386063546561821,
-        "z_school_score": -0.1288746635824379,
-        "z_class_school_loo": -0.03705818498721172
-      },
-      "own_minus_class_aggregate": -0.12553505035060053,
-      "class_aggregate_minus_school_item_class_aggregate": 0.026672121440649902,
-      "old_interaction_model_source": "data_audit/ceps/ceps_redesign_tests.json",
-      "old_interaction_coefficients": [
-        {
-          "label": "class_referent_own_perception_interaction",
-          "formula": "z_distress_score ~ z_class_score * z_class_loo_mean + C(school_key) + C(gender) + C(grade9) + z_health + z_expectstress_p + z_income5 + z_medu + z_fedu + C(migrant_status)",
-          "n": 8827,
-          "classes": 438,
-          "schools": 112,
-          "r_squared": 0.21158964146345727,
-          "terms": {
-            "z_class_score": {
-              "estimate": -0.20565303902665463,
-              "se": 0.014630625903638615,
-              "p_value": 7.043682422456982e-45,
-              "ci95_low": -0.2343285388690651,
-              "ci95_high": -0.17697753918424416
-            },
-            "z_class_loo_mean": {
-              "estimate": -0.0378923706140841,
-              "se": 0.020260185576881192,
-              "p_value": 0.061443912779670866,
-              "ci95_low": -0.0776016046648691,
-              "ci95_high": 0.0018168634367008996
-            },
-            "z_class_score:z_class_loo_mean": {
-              "estimate": -0.02895144657355191,
-              "se": 0.014988934688260791,
-              "p_value": 0.05341861817093359,
-              "ci95_low": -0.05832921872916616,
-              "ci95_high": 0.00042632558206234447
-            }
-          }
-        },
-        {
-          "label": "referent_mismatch_own_perception_interaction",
-          "formula": "z_distress_score ~ z_school_score * z_class_school_loo_mean + C(school_key) + C(gender) + C(grade9) + z_health + z_expectstress_p + z_income5 + z_medu + z_fedu + C(migrant_status)",
-          "n": 8827,
-          "classes": 438,
-          "schools": 112,
-          "r_squared": 0.21156844538246056,
-          "terms": {
-            "z_school_score": {
-              "estimate": -0.19667875274050636,
-              "se": 0.013970145554295696,
-              "p_value": 5.1488088594514946e-45,
-              "ci95_low": -0.22405973488570827,
-              "ci95_high": -0.16929777059530446
-            },
-            "z_class_school_loo_mean": {
-              "estimate": -0.06096142598653289,
-              "se": 0.021257608149474434,
-              "p_value": 0.004134069555099356,
-              "ci95_low": -0.10262557235696793,
-              "ci95_high": -0.019297279616097854
-            },
-            "z_school_score:z_class_school_loo_mean": {
-              "estimate": -0.025387763923414935,
-              "se": 0.013286381981654926,
-              "p_value": 0.056028882467853786,
-              "ci95_low": -0.0514285940923005,
-              "ci95_high": 0.0006530662454706307
-            }
-          }
-        }
-      ],
-      "old_standardization_sd_precomplete": {
-        "class_score": 0.723236707498751,
-        "class_loo": 0.2662617031970049,
-        "school_score": 0.9269513991455347,
-        "class_school_loo": 0.3150775481393398,
-        "distress_score": 0.8214553078799534
-      }
-    }
+    ]
   },
   "ECLS": {
     "sample": {
@@ -1240,8 +1149,6 @@
     "primary_model_label": "weighted_C7PW0_JK2",
     "primary_uncertainty": "design based jackknife, normal 95% intervals",
     "sampling_weight_status": "C7PW0 current parent+child survey weight chosen because W8SESL is parent-derived; C7CW0 child-only weight sensitivity; prior-response/complete-case selection not repaired by weights",
-    "historical_weight_error": "Original C7WEIGHT-weighted analysis withdrawn: provider C7WEIGHT is child body weight in pounds, not a sampling weight.",
-    "historical_SES_error": "Original extractor discarded all negative numbers; valid negative W8SESL values now retained, with only provider codes -7/-8/-9 removed.",
     "sample_flow": {
       "public_source_records": 21409,
       "valid_school_English_class_identifier_records": 9305,
@@ -1326,12 +1233,12 @@
       "75%": 8.0,
       "max": 30.0
     },
-    "outcome": "official provider C7SDQINT eighth-grade self-reported internalizing problems composite, eight negative problem items, valid1–4, higher=more problems; use provided score directly with no invented missing-item threshold",
+    "outcome": "official provider C7SDQINT eighth-grade self-reported internalizing problems composite, eight negative problem items, valid1\u20134, higher=more problems; use provided score directly with no invented missing-item threshold",
     "outcome_variable": "C7SDQINT",
-    "historical_mixed_outcome": "internalizing_score is the old researcher-defined mean of two SDQ and three NELS items, >=4of5; retained only for measurement sensitivity",
+    "historical_mixed_outcome": "internalizing_score is a researcher-defined mean of two SDQ and three NELS items, >=4of5; retained only for measurement sensitivity",
     "measurement_decision": "Official outcome selected 7 October 2026 before seeing reanalysis results because of formal scoring/content coverage, not association strength",
     "uncertainty_scope": "JK2 regression intervals condition on observed unweighted reporter means and complete-case set; school bootstrap conditions on those means and resamples current schools, not original kindergarten PSUs.",
-    "predictor": "mean C7CLSFR/C7CLSLIK/C7CLSFEL/C7CLSOTH/C7CLSCAR valid1–5 >=4 of5; English-class grouping J71CLASS nested within S7_ID",
+    "predictor": "mean C7CLSFR/C7CLSLIK/C7CLSFEL/C7CLSOTH/C7CLSCAR valid1\u20135 >=4 of5; English-class grouping J71CLASS nested within S7_ID",
     "reliability": {
       "support_alpha": {
         "n": 3608,
@@ -1375,13 +1282,6 @@
         "icc2_min_reporters": 0.045671976060305985,
         "icc2_max_reporters": 0.5894458009818037,
         "unweighted_descriptive": true
-      },
-      "old_prethreshold_ICC": {
-        "n": 9018,
-        "groups": 3737,
-        "mean_cluster_size": 2.4131656408884132,
-        "icc1": 0.029059516231934725,
-        "icc2": 0.06735925693680621
       }
     },
     "models": [
@@ -1467,7 +1367,7 @@
             0.0004225938337581938
           ]
         ],
-        "replicate_method": "ECLS-K90 supplied JK2 replicate weights C7PW1–C7PW90; variance=sum squared deviations"
+        "replicate_method": "ECLS-K90 supplied JK2 replicate weights C7PW1\u2013C7PW90; variance=sum squared deviations"
       },
       {
         "label": "weighted_C7CW0_JK2",
@@ -1551,7 +1451,7 @@
             0.0004161418118366694
           ]
         ],
-        "replicate_method": "ECLS-K90 supplied JK2 replicate weights C7CW1–C7CW90; variance=sum squared deviations"
+        "replicate_method": "ECLS-K90 supplied JK2 replicate weights C7CW1\u2013C7CW90; variance=sum squared deviations"
       },
       {
         "label": "weighted_C7PW0_school_cluster",
@@ -1821,7 +1721,7 @@
   },
   "TIMSS": {
     "FIN": {
-      "source": "provider_inputs/bsgfinm7.sav",
+      "source": "bsgfinm7.sav",
       "source_sample": {
         "n": 4874,
         "classes": 369,
@@ -2138,7 +2038,7 @@
           "unweighted_descriptive": true
         }
       },
-      "scoring": "support=5 minus BSBM17 mean (higher support); disorder=5 minus BSBM18 mean (higher disruption); at least half valid 1–4; BSBGSSB=higher belonging, BSBGSB=higher freedom from bullying provider scales",
+      "scoring": "support=5 minus BSBM17 mean (higher support); disorder=5 minus BSBM18 mean (higher disruption); at least half valid 1\u20134; BSBGSSB=higher belonging, BSBGSB=higher freedom from bullying provider scales",
       "sample_flow": {
         "valid_identifier_source_records": 4874,
         "model_complete_cases_by_domain_outcome": {
@@ -2151,7 +2051,7 @@
       }
     },
     "ZAF": {
-      "source": "provider_inputs/bsgzafm7.sav",
+      "source": "bsgzafm7.sav",
       "source_sample": {
         "n": 20829,
         "classes": 521,
@@ -2500,7 +2400,7 @@
           "unweighted_descriptive": true
         }
       },
-      "scoring": "support=5 minus BSBM17 mean (higher support); disorder=5 minus BSBM18 mean (higher disruption); at least half valid 1–4; BSBGSSB=higher belonging, BSBGSB=higher freedom from bullying provider scales",
+      "scoring": "support=5 minus BSBM17 mean (higher support); disorder=5 minus BSBM18 mean (higher disruption); at least half valid 1\u20134; BSBGSSB=higher belonging, BSBGSB=higher freedom from bullying provider scales",
       "sample_flow": {
         "valid_identifier_source_records": 20829,
         "model_complete_cases_by_domain_outcome": {
@@ -2513,7 +2413,7 @@
       }
     },
     "KOR": {
-      "source": "provider_inputs/bsgkorm7.sav",
+      "source": "bsgkorm7.sav",
       "source_sample": {
         "n": 3861,
         "classes": 168,
@@ -2862,7 +2762,7 @@
           "unweighted_descriptive": true
         }
       },
-      "scoring": "support=5 minus BSBM17 mean (higher support); disorder=5 minus BSBM18 mean (higher disruption); at least half valid 1–4; BSBGSSB=higher belonging, BSBGSB=higher freedom from bullying provider scales",
+      "scoring": "support=5 minus BSBM17 mean (higher support); disorder=5 minus BSBM18 mean (higher disruption); at least half valid 1\u20134; BSBGSSB=higher belonging, BSBGSB=higher freedom from bullying provider scales",
       "sample_flow": {
         "valid_identifier_source_records": 3861,
         "model_complete_cases_by_domain_outcome": {
@@ -2877,7 +2777,7 @@
   },
   "ICCS": {
     "NOR": {
-      "source": "provider_inputs/ISGNORC4.sav",
+      "source": "ISGNORC4.sav",
       "sample": {
         "n": 5347,
         "classes": 264,
@@ -3088,7 +2988,7 @@
           "unweighted_descriptive": true
         }
       },
-      "scoring": "class openness mean six IS4G16 A-F, >=3 valid 1–4; safety=5–IS4G18H (higher safety); bullying fear=5–IS4G18I (higher fear), 1–4; class and school content differ",
+      "scoring": "class openness mean six IS4G16 A-F, >=3 valid 1\u20134; safety=5\u2013IS4G18H (higher safety); bullying fear=5\u2013IS4G18I (higher fear), 1\u20134; class and school content differ",
       "sample_flow": {
         "public_source_records": 5673,
         "final_joint_item_class_school_threshold_model_records": 5347,
@@ -3096,7 +2996,7 @@
       }
     },
     "SWE": {
-      "source": "provider_inputs/ISGSWEC4.sav",
+      "source": "ISGSWEC4.sav",
       "sample": {
         "n": 3113,
         "classes": 148,
@@ -3246,7 +3146,7 @@
           "unweighted_descriptive": true
         }
       },
-      "scoring": "class openness mean six IS4G16 A-F, >=3 valid 1–4; safety=5–IS4G18H (higher safety); bullying fear=5–IS4G18I (higher fear), 1–4; class and school content differ",
+      "scoring": "class openness mean six IS4G16 A-F, >=3 valid 1\u20134; safety=5\u2013IS4G18H (higher safety); bullying fear=5\u2013IS4G18I (higher fear), 1\u20134; class and school content differ",
       "sample_flow": {
         "public_source_records": 3263,
         "final_joint_item_class_school_threshold_model_records": 3113,
@@ -3254,7 +3154,7 @@
       }
     },
     "POL": {
-      "source": "provider_inputs/ISGPOLC4.sav",
+      "source": "ISGPOLC4.sav",
       "sample": {
         "n": 4362,
         "classes": 235,
@@ -3465,7 +3365,7 @@
           "unweighted_descriptive": true
         }
       },
-      "scoring": "class openness mean six IS4G16 A-F, >=3 valid 1–4; safety=5–IS4G18H (higher safety); bullying fear=5–IS4G18I (higher fear), 1–4; class and school content differ",
+      "scoring": "class openness mean six IS4G16 A-F, >=3 valid 1\u20134; safety=5\u2013IS4G18H (higher safety); bullying fear=5\u2013IS4G18I (higher fear), 1\u20134; class and school content differ",
       "sample_flow": {
         "public_source_records": 4434,
         "final_joint_item_class_school_threshold_model_records": 4362,
@@ -3473,7 +3373,7 @@
       }
     },
     "FRA": {
-      "source": "provider_inputs/ISGFRAC4.sav",
+      "source": "ISGFRAC4.sav",
       "sample": {
         "n": 3347,
         "classes": 147,
@@ -3623,7 +3523,7 @@
           "unweighted_descriptive": true
         }
       },
-      "scoring": "class openness mean six IS4G16 A-F, >=3 valid 1–4; safety=5–IS4G18H (higher safety); bullying fear=5–IS4G18I (higher fear), 1–4; class and school content differ",
+      "scoring": "class openness mean six IS4G16 A-F, >=3 valid 1\u20134; safety=5\u2013IS4G18H (higher safety); bullying fear=5\u2013IS4G18I (higher fear), 1\u20134; class and school content differ",
       "sample_flow": {
         "public_source_records": 3533,
         "final_joint_item_class_school_threshold_model_records": 3347,
@@ -3631,7 +3531,7 @@
       }
     },
     "DNK": {
-      "source": "provider_inputs/ISGDNKC4.sav",
+      "source": "ISGDNKC4.sav",
       "sample": {
         "n": 4184,
         "classes": 247,
@@ -3842,7 +3742,7 @@
           "unweighted_descriptive": true
         }
       },
-      "scoring": "class openness mean six IS4G16 A-F, >=3 valid 1–4; safety=5–IS4G18H (higher safety); bullying fear=5–IS4G18I (higher fear), 1–4; class and school content differ",
+      "scoring": "class openness mean six IS4G16 A-F, >=3 valid 1\u20134; safety=5\u2013IS4G18H (higher safety); bullying fear=5\u2013IS4G18I (higher fear), 1\u20134; class and school content differ",
       "sample_flow": {
         "public_source_records": 4769,
         "final_joint_item_class_school_threshold_model_records": 4184,
@@ -3850,7 +3750,7 @@
       }
     },
     "ITA": {
-      "source": "provider_inputs/ISGITAC4.sav",
+      "source": "ISGITAC4.sav",
       "sample": {
         "n": 2877,
         "classes": 159,
@@ -4000,7 +3900,7 @@
           "unweighted_descriptive": true
         }
       },
-      "scoring": "class openness mean six IS4G16 A-F, >=3 valid 1–4; safety=5–IS4G18H (higher safety); bullying fear=5–IS4G18I (higher fear), 1–4; class and school content differ",
+      "scoring": "class openness mean six IS4G16 A-F, >=3 valid 1\u20134; safety=5\u2013IS4G18H (higher safety); bullying fear=5\u2013IS4G18I (higher fear), 1\u20134; class and school content differ",
       "sample_flow": {
         "public_source_records": 2945,
         "final_joint_item_class_school_threshold_model_records": 2877,

@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+/inputs/
+/private/
+/reproduced_results/
+/reproduced_figures/
+/config/input_paths.json

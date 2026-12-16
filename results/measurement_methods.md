@@ -1,0 +1,38 @@
+# Supplementary Measurement Analyses
+
+## CEPS Item Covariation
+
+Each of the 19,172 students who answered both questions contributed a pair of scores on the original four category scales. We used all 438 classes in 112 schools. For a reporter with paired responses $x_{ijs}$, let $c_{js}$ denote the class mean vector and $m_s$ the mean over reporters in school $s$. We used unweighted responses, consistent with the construction of the class means. We calculated the pooled covariance of responses around class means and the covariance of class means around their respective school means. Class size entered the second calculation because each mean represents a different number of reports. With $n_{js}$ reporters in class $j$, $N_s$ reporters in school $s$, $N$ reporters, $J$ classes and $S$ schools, the two mean square matrices were
+
+$$W=\sum_{ijs}(x_{ijs}-c_{js})(x_{ijs}-c_{js})^T/(N-J),$$
+$$A=\sum_{js}n_{js}(c_{js}-m_s)(c_{js}-m_s)^T/(J-S).$$
+
+We estimated the class covariance component as $B=(A-W)/k$, where $k=[N-\sum_{js}n_{js}^2/N_s]/(J-S)=43.53$. This calculation subtracts the contribution of individual variation to the spread of observed means. It assumes independent class deviations within schools, independent student deviations within classes, common covariance matrices at each level and no systematic dependence of those matrices on class size. A single class school contributes to $W$ only. Both grade and class composition can contribute to class differences within schools. The effective count here concerns variation within schools and therefore differs from the count used in the one way reliability calculation across all classes.
+
+We converted each matrix to a correlation by dividing the covariance by the product of the corresponding standard deviations. We obtained percentile intervals by drawing 112 schools with replacement 5,000 times and retaining all classes and students from each selected school. Each sampled copy of a school contributed its own cross products and degrees of freedom. This accounts for dependence among classes in the same school under resampling of schools as independent units.
+
+The two responses correlated at 0.449 within classes (95% CI 0.430 to 0.469). The observed class means correlated at 0.595 after school centering and weighting by the reporter count (0.519 to 0.666). The estimated correlation of the class components was 0.756 (0.652 to 0.859). Within classes, the variance of perceived treatment by classmates was 0.6235 and the variance of atmosphere was 0.6544, with covariance 0.2871. At the class level within schools, the estimates were 0.0111 for treatment, 0.0684 for atmosphere and 0.0208 for the covariance. Thus the spread in class appraisals of atmosphere contributed more variation to the composite across classes even though the items had similar dispersion among classmates. These calculations describe linear covariation of scored responses. Two indicators alone cannot identify unrestricted factor loadings and residual variances at both levels. The correlations leave open whether the same factor underlies both responses at each level.
+
+To illustrate the scale of the differences, we gave each of the 648 unordered pairs of classes from the same school equal weight. The 111 schools with multiple classes contributed every such pair, including pairs in different grades. The median absolute difference in the observed two item mean was 0.180 (interquartile range 0.086 to 0.331). These descriptive pairs overlap. Inference on slopes uses the student regressions.
+
+## ECLS-K Sampling Error In Peer Reports
+
+The model used 3,623 students in 538 English classes at 433 schools. The 4,038 eligible support reporters in these classes included students with missing outcome or covariate data. Removing the focal student left $k_i$ other reporters, ranging from 4 to 33. We considered the association of their expected support score with the focal student's internalizing score at a fixed personal support report, prior internalizing score and socioeconomic status. The reference model used the observed mean $m_i$ of the other reports. This mean varies by focal student and its conditional slope addresses a different question from the coefficient on the full class mean at a fixed student deviation.
+
+Let $u_i$ and $v_i$ be the residuals from projecting $m_i$ and the internalizing score on the same intercept and three covariates by weighted least squares. Write $E_w$ for the student mean weighted by C7PW0. The ordinary partial slope is $C/D_0$, with $C=E_w(u_iv_i)$ and $D_0=E_w(u_i^2)$. We replaced the squared peer mean in the normal equations by the mean product of distinct peer reports, $q_i=[(\sum_j x_j)^2-\sum_j x_j^2]/[k_i(k_i-1)]$, where both sums exclude the focal student. Under independent draws around the same class expectation, the expected product of two different reports equals the square of that expectation. Since $m_i^2-q_i=s_i^2/k_i$, with $s_i^2$ the sample variance of other reports, the corrected denominator is $D=D_0-E_w(s_i^2/k_i)$. This correction assumes that peers' deviations from the class expectation are unrelated to the focal student's outcome, covariates, inclusion and weighting conditional on the class expectation and reporter count. It targets a hypothetical population of reporters. Selective participation, dependence among peer deviations or a large sampling fraction from a fixed roster may violate this approximation. The adjustment leaves individual response error and the mismatch between general classmate reports and the English class identifier unresolved.
+
+For each of 90 C7PW jackknife replicates we refitted both projections and recalculated the moment pair $(C,D)$ using the observed peer summaries. We summed the outer products of deviations from the full sample pair to obtain the covariance matrix $V$. We formed an approximate 95% Fieller confidence set by retaining all $b$ satisfying
+
+$$(C-bD)^2\leq 1.96^2(V_{CC}-2bV_{CD}+b^2V_{DD}).$$
+
+The same procedure used $D_0$ for the observed peer mean. This permits unbounded sets when residual variation in the predictor is poorly determined. The reported delta standard errors give only local approximations.
+
+The observed conditional peer slope was 0.032 (SE 0.038, 95% Fieller interval −0.043 to 0.109). The residual covariance was 0.00472 (SE 0.00562). Subtracting the estimated sampling contribution of 0.1298 from 0.1471 left a residual variance estimate of 0.0173 (SE 0.0102, 95% interval −0.0026 to 0.0372). The negative lower limit reflects uncertainty in a difference of moments. The corrected ratio was 0.273 (delta SE 0.349), but every real value satisfied the Fieller inequality. The data therefore provided no finite bound on the adjusted slope under this model. As a sensitivity check, we summed the centered weighted moment contributions within each current school and formed a sandwich covariance with the factor 433/432 and a t reference with 432 degrees of freedom. This also gave an unrestricted confidence set. The result illustrates the limits on inference when few peers supply each mean.
+
+## Reproduction
+
+Place measurement.py beside stats_reanalysis.py. The input configuration uses the same ceps and ecls keys as the main analysis. Run the following instruction from the package root.
+
+    python scripts/measurement.py --source-config config/input_paths.json --output-dir reproduced_results
+
+The aggregate estimates are in measurement.json. The script validates the response pools and verifies the partial slopes by solving the corresponding weighted normal equations directly.

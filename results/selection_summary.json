@@ -1,0 +1,115 @@
+{
+  "source_rows": 58461,
+  "valid_rows": 58461,
+  "roster": 19487,
+  "included": 17991,
+  "excluded": 1496,
+  "schools": 112,
+  "classes": 438,
+  "reporters": 19172,
+  "closeness_reporters": 19120,
+  "missing_counts": {
+    "rating": 315,
+    "affect": 693,
+    "friendly": 367,
+    "gender": 0,
+    "grade9": 0,
+    "health": 162,
+    "expectstress_p": 122,
+    "income5": 59,
+    "medu": 46,
+    "fedu": 46,
+    "migrant_status": 121
+  },
+  "count_missing_domains": {
+    "0": 17991,
+    "1": 1199,
+    "2": 208,
+    "3": 71,
+    "4": 6,
+    "5": 5,
+    "6": 1,
+    "7": 2,
+    "8": 2,
+    "9": 2
+  },
+  "included_economic_categories": {
+    "1.0": 658,
+    "2.0": 3053,
+    "3.0": 13187,
+    "4.0": 1037,
+    "5.0": 56
+  },
+  "permutation_seed": 20261214,
+  "school_exclusion": {
+    "rate_distribution": {
+      "min": 0.0,
+      "p25": 0.049462202696561125,
+      "median": 0.07407407407407407,
+      "p75": 0.10353875782378433,
+      "max": 0.18181818181818177
+    },
+    "units": 112,
+    "units_with_zero_excluded": 1,
+    "strata": [
+      "grade9"
+    ],
+    "informative_strata": 2,
+    "informative_cells": 222,
+    "Pearson_statistic": 574.8327042679192,
+    "permutation_draws": 9999,
+    "permutation_p": 0.0001
+  },
+  "class_exclusion": {
+    "rate_distribution": {
+      "min": 0.0,
+      "p25": 0.030303030303030276,
+      "median": 0.06521739130434778,
+      "p75": 0.10869565217391308,
+      "max": 0.3793103448275862
+    },
+    "units": 438,
+    "units_with_zero_excluded": 45,
+    "strata": [
+      "schids",
+      "grade9"
+    ],
+    "informative_strata": 210,
+    "informative_cells": 420,
+    "Pearson_statistic": 307.5861637219466,
+    "permutation_draws": 9999,
+    "permutation_p": 0.0001
+  },
+  "selection_weights": {
+    "response_columns": [
+      "gender",
+      "grade9",
+      "std_cog",
+      "hktype_cur",
+      "hk_cur",
+      "boarding",
+      "cog_sq",
+      "only_child",
+      "coresidence_2",
+      "coresidence_3",
+      "coresidence_4",
+      "log_weight",
+      "constant"
+    ],
+    "inclusion_probability_roster": {
+      "min": 0.6480864112914748,
+      "p25": 0.9066562327441332,
+      "median": 0.9328211666939688,
+      "p75": 0.9513420002374867,
+      "max": 0.981942014301163
+    },
+    "adjustment_multiplier": {
+      "min": 0.9376914883633853,
+      "p25": 1.0253077470196934,
+      "median": 1.0647235641502357,
+      "p75": 1.1179980275538193,
+      "max": 1.796392547806729
+    },
+    "school_deletions": 112
+  }
+}

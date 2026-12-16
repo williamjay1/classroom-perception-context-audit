@@ -1,0 +1,19 @@
+{
+  "title": "Classroom Perceptions And Adolescent Negative Affect In China: Analysis Code And Aggregate Results",
+  "description": "Reproducibility materials for the major revision of A Multilevel Study Of Classroom Perceptions And Adolescent Negative Affect In China. This version includes ten Python analysis scripts, sample construction and replication instructions, aggregate results for the main and supporting analyses, and the vector files for Figure 1. Analyses use public survey files obtained from their respective providers under their access terms. This archive contains no individual records or survey files.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "williamjay1"
+    }
+  ],
+  "keywords": [
+    "classroom perceptions",
+    "negative affect",
+    "CEPS",
+    "multilevel analysis",
+    "reproducibility"
+  ]
+}

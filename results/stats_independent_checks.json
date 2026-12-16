@@ -373,7 +373,7 @@
       "pass": true
     },
     {
-      "check": "ECLS official composite range1–4",
+      "check": "ECLS official composite range1\u20134",
       "absolute_error": 0.0,
       "tolerance": 1e-09,
       "pass": true
@@ -412,18 +412,6 @@
       "check": "LOO algebra mean - within/(n-1)",
       "absolute_error": 4.440892098500626e-16,
       "tolerance": 1e-12,
-      "pass": true
-    },
-    {
-      "check": "Old joint model -0.125535 arithmetic",
-      "absolute_error": 0.0,
-      "tolerance": 1e-09,
-      "pass": true
-    },
-    {
-      "check": "Old joint model 0.026672 arithmetic",
-      "absolute_error": 0.0,
-      "tolerance": 1e-09,
       "pass": true
     }
   ],

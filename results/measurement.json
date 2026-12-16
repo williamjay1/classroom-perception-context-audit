@@ -1,0 +1,231 @@
+{
+  "status": "Exploratory measurement analyses",
+  "CEPS": {
+    "reporters": {
+      "n": 19172,
+      "classes": 438,
+      "schools": 112,
+      "schools_multiple_classes": 111
+    },
+    "item_order": [
+      "classmategood",
+      "classgood"
+    ],
+    "within_df": 18734,
+    "between_class_within_school_df": 326,
+    "replicates": 5000,
+    "seed": 20261214,
+    "resampling": "whole school percentile bootstrap",
+    "method": "Unweighted item scores. Pooled within class residual covariance and expected mean squares for class differences within schools. Raw class correlation uses class size weighted school centered class means.",
+    "moments": {
+      "within_treatment_var": {
+        "estimate": 0.6235229046139724,
+        "se": 0.010936576854303456,
+        "ci95_low": 0.6016083075650388,
+        "ci95_high": 0.6447568394622631
+      },
+      "within_atmosphere_var": {
+        "estimate": 0.654414941003735,
+        "se": 0.012405041199315875,
+        "ci95_low": 0.6300805499496985,
+        "ci95_high": 0.6786985362245866
+      },
+      "within_cov": {
+        "estimate": 0.2871234807960476,
+        "se": 0.00862003833005541,
+        "ci95_low": 0.2702828556373284,
+        "ci95_high": 0.30423173508530954
+      },
+      "within_r": {
+        "estimate": 0.4494857226065862,
+        "se": 0.009817107109585114,
+        "ci95_low": 0.430446348536547,
+        "ci95_high": 0.4686593739213399
+      },
+      "class_treatment_var": {
+        "estimate": 0.011118381124116339,
+        "se": 0.0022135070477818652,
+        "ci95_low": 0.007049986309239962,
+        "ci95_high": 0.015730172283541437
+      },
+      "class_atmosphere_var": {
+        "estimate": 0.06839256365107675,
+        "se": 0.007024765773671905,
+        "ci95_low": 0.05507022308256715,
+        "ci95_high": 0.08290429400082734
+      },
+      "class_cov": {
+        "estimate": 0.020838791913890774,
+        "se": 0.0031512231939304983,
+        "ci95_low": 0.015033762465828496,
+        "ci95_high": 0.02723611846393846
+      },
+      "class_r": {
+        "estimate": 0.755696338312637,
+        "se": 0.05263738044857912,
+        "ci95_low": 0.6518539689695247,
+        "ci95_high": 0.8585079035646628
+      },
+      "raw_class_r": {
+        "estimate": 0.5954838771051071,
+        "se": 0.037398071500263634,
+        "ci95_low": 0.5192704274766287,
+        "ci95_high": 0.6657530239388568
+      },
+      "effective_class_size": {
+        "estimate": 43.52883486165243,
+        "se": 1.092992973710417,
+        "ci95_low": 41.37804029058966,
+        "ci95_high": 45.631468781543404
+      }
+    },
+    "absolute_differences_in_observed_class_means_within_school": {
+      "class_score": {
+        "pairs": 648,
+        "min": 0.0,
+        "p25": 0.08605107753662111,
+        "median": 0.17983395989974937,
+        "p75": 0.33135703144894313,
+        "max": 1.068831168831169
+      },
+      "classmategood": {
+        "pairs": 648,
+        "min": 0.0,
+        "p25": 0.07484409532389247,
+        "median": 0.15138782785841598,
+        "p75": 0.2647232651926018,
+        "max": 0.8233766233766233
+      },
+      "classgood": {
+        "pairs": 648,
+        "min": 0.0,
+        "p25": 0.11934171042760688,
+        "median": 0.26953601953601947,
+        "p75": 0.4588369963369965,
+        "max": 1.3142857142857145
+      }
+    }
+  },
+  "ECLS": {
+    "analytic": {
+      "n": 3623,
+      "classes": 538,
+      "schools": 433,
+      "schools_multiple_classes": 82
+    },
+    "reporters": {
+      "n": 4038,
+      "classes": 538,
+      "schools": 433,
+      "schools_multiple_classes": 82
+    },
+    "minimum_peers": 4,
+    "maximum_peers": 33,
+    "mean_noise_variance": 0.12981466675151299,
+    "terms": "Own support report, mean support from other English class reporters, prior internalizing, SES, intercept. Outcome C7SDQINT. C7PW0 weights.",
+    "assumption": "Distinct other reporters represent independent draws about a common conditional mean. Their deviations are unrelated to the focal outcome, covariates and weighting conditional on that mean and reporter count.",
+    "inference": "JK2 sum of 90 C7PW replicate differences in pooled moment pairs, fixed peer statistics. Sensitivity uses current school cluster scores. SE for slope by local delta method only. Fieller sets use the joint moment covariance.",
+    "models": {
+      "observed_others_mean": {
+        "JK2": {
+          "residual_covariance": 0.0047248266878339076,
+          "covariance_se": 0.0056248283963706465,
+          "residual_variance": 0.14712665539824082,
+          "variance_se": 0.00953197382844574,
+          "variance_ci95_low": 0.1284443299929088,
+          "variance_ci95_high": 0.16580898080357284,
+          "joint_variance_matrix": [
+            [
+              3.163869448861758e-05,
+              -4.1259755559499385e-06
+            ],
+            [
+              -4.1259755559499385e-06,
+              9.085852506617453e-05
+            ]
+          ],
+          "peer_slope": 0.03211400867534709,
+          "delta_se": 0.03844731266885312,
+          "fieller95": {
+            "set": "bounded",
+            "low": -0.04259641594450723,
+            "high": 0.10936546824932197
+          }
+        },
+        "current_school_cluster": {
+          "residual_covariance": 0.0047248266878339076,
+          "covariance_se": 0.004801778198222847,
+          "residual_variance": 0.14712665539824082,
+          "variance_se": 0.009423815085294305,
+          "variance_ci95_low": 0.12860442476713155,
+          "variance_ci95_high": 0.1656488860293501,
+          "joint_variance_matrix": [
+            [
+              2.305707386492825e-05,
+              2.8264941590056235e-06
+            ],
+            [
+              2.8264941590056235e-06,
+              8.88082907618205e-05
+            ]
+          ],
+          "peer_slope": 0.03211400867534709,
+          "delta_se": 0.03257331295507403,
+          "fieller95": {
+            "set": "bounded",
+            "low": -0.03241670929837736,
+            "high": 0.0966539734544571
+          }
+        }
+      },
+      "distinct_peer_correction": {
+        "JK2": {
+          "residual_covariance": 0.0047248266878339076,
+          "covariance_se": 0.0056248283963706465,
+          "residual_variance": 0.017311988646727713,
+          "variance_se": 0.010167224647651902,
+          "variance_ci95_low": -0.0026154054853979557,
+          "variance_ci95_high": 0.037239382778853386,
+          "joint_variance_matrix": [
+            [
+              3.163869448861758e-05,
+              5.197472396021126e-06
+            ],
+            [
+              5.197472396021126e-06,
+              0.00010337245703582035
+            ]
+          ],
+          "peer_slope": 0.2729222381235207,
+          "delta_se": 0.34898650822304567,
+          "fieller95": {
+            "set": "all_real"
+          }
+        },
+        "current_school_cluster": {
+          "residual_covariance": 0.0047248266878339076,
+          "covariance_se": 0.004801778198222847,
+          "residual_variance": 0.017311988646727713,
+          "variance_se": 0.009501722772932784,
+          "variance_ci95_low": -0.0013633672468485875,
+          "variance_ci95_high": 0.035987344540304014,
+          "joint_variance_matrix": [
+            [
+              2.305707386492825e-05,
+              6.435420226128619e-06
+            ],
+            [
+              6.435420226128619e-06,
+              9.028273565366949e-05
+            ]
+          ],
+          "peer_slope": 0.2729222381235207,
+          "delta_se": 0.29605768418117645,
+          "fieller95": {
+            "set": "all_real"
+          }
+        }
+      }
+    }
+  }
+}

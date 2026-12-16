@@ -16,10 +16,9 @@ def record(label,value,tolerance=1e-9):
     checks.append({'check':label,'absolute_error':float(abs(value)),'tolerance':tolerance,'pass':bool(abs(value)<tolerance)})
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--project-root',type=Path,default=a.OLD);p.add_argument('--output-dir',type=Path,default=a.OUT);p.add_argument('--source-config',type=Path);args=p.parse_args()
-    a.OLD=args.project_root.resolve();a.OUT=args.output_dir.resolve()
-    a.SOURCES={'ceps':a.OLD/'data_audit/ceps/CEPS_baseline_pooled.dta','ecls':a.OLD/'data_audit/eclsk/eclsk_grade8_extract.csv','timss_root':a.OLD.parent/'data/processed/timss2019','iccs_root':a.OLD.parent/'data/raw/iccs2022/extracted/ICCS2022_IDB_SPSS/Data'}
-    if args.source_config:a.SOURCES.update({k:Path(v).resolve() for k,v in json.loads(args.source_config.read_text(encoding='utf-8')).items()})
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output-dir',type=Path,default=a.OUT);p.add_argument('--source-config',type=Path,required=True);args=p.parse_args()
+    a.OUT=args.output_dir.resolve()
+    if args.source_config:a.SOURCES.update({k:Path(v).resolve() for k,v in json.loads(args.source_config.read_text(encoding='utf-8-sig')).items()})
     p=a.OUT/'stats_verified_results.json';r=json.loads(p.read_text(encoding='utf-8'))
     for src in ['CEPS','ECLS']:
         models=r[src]['models']
@@ -56,9 +55,6 @@ def main():
     record('CEPS equivalent school-item class-mean contextual coefficient',y.params.class_school_mean-(x.params.class_school_mean-x.params.class_school_within))
     # LOO identity across all unequal sampled class sizes is exact.
     record('LOO algebra mean - within/(n-1)',np.max(abs(f.class_loo-(f.class_mean-f.class_within/(f.class_n-1)))),1e-12)
-    old=r['CEPS']['old_numerical_provenance'];b=old['model_specific_coefficients']
-    record('Old joint model -0.125535 arithmetic',old['own_minus_class_aggregate']-(b['z_class_score']-b['z_class_loo']))
-    record('Old joint model 0.026672 arithmetic',old['class_aggregate_minus_school_item_class_aggregate']-(b['z_class_loo']-b['z_class_school_loo']))
     labels={}
     for kind,path,cols in [
        ('TIMSS',a.SOURCES['timss_root']/'FIN/bsgfinm7.sav',['BSBM17A','BSBM18A','BSBGSSB','BSBGSB']),
